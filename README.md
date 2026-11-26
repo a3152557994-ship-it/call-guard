@@ -3,7 +3,7 @@
 **手机声控免提接听 · 亲情白名单防诈自动外放 · 微信语音免手接 · 通话中摇晃/翻转挂断配置台**
 
 - 🌐 **在线配置与体检工作台**：[https://a3152557994-ship-it.github.io/call-guard/](https://a3152557994-ship-it.github.io/call-guard/)
-- 📦 **全套懒人配置包直链 (`call-guard-kit.zip`)**：[https://a3152557994-ship-it.github.io/call-guard/downloads/call-guard-kit.zip](https://a3152557994-ship-it.github.io/call-guard/downloads/call-guard-kit.zip)
+- 🔐 **Pro 自动化配置包解锁 (`call-guard-kit.enc` -> `call-guard-kit.zip`)**：单品买断 `¥15 / $4.99` 或全站通票 `¥39 / $14.99` (`p="*"`)，凭正版 `OPC1.` 激活码在网页端经 WebCrypto Ed25519 验签 + AES-256-GCM 本地解密导出（客服 QQ `3152557994` / `3152557994@qq.com`）。
 
 ---
 

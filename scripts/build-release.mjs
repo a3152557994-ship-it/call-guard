@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { generateCallGuardBundle } from "../src/callguard-core.mjs";
+import { generateCallGuardBundle, encryptKitArchive } from "../src/callguard-core.mjs";
 import { issueLicense } from "../../ai-20-matrix/bin/issue-license.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -35,7 +36,6 @@ const defaultBundle = generateCallGuardBundle({
   strangerPolicy: "normal_ring",
 });
 
-// Clean old kit files first
 for (const f of fs.readdirSync(kitDir)) {
   fs.unlinkSync(path.join(kitDir, f));
 }
@@ -47,38 +47,60 @@ fs.writeFileSync(path.join(kitDir, "adb-elder-keepalive.bat"), defaultBundle.adb
 fs.writeFileSync(path.join(kitDir, "README-Setup-Guide-CN.md"), defaultBundle.checklistMarkdown, "utf8");
 fs.chmodSync(path.join(kitDir, "adb-elder-keepalive.sh"), 0o755);
 
-// 3. Package dist/call-guard-kit.zip and dist/minitool.zip
-const kitZip = path.join(distDir, "call-guard-kit.zip");
-const miniZip = path.join(distDir, "minitool.zip");
-if (fs.existsSync(kitZip)) fs.unlinkSync(kitZip);
-if (fs.existsSync(miniZip)) fs.unlinkSync(miniZip);
-
-execSync(`cd "${kitDir}" && zip -rq "${kitZip}" .`);
-execSync(`cd "${path.join(ROOT, "minitool")}" && zip -rq "${miniZip}" .`);
-
-fs.copyFileSync(kitZip, path.join(dlDir, "call-guard-kit.zip"));
-fs.copyFileSync(miniZip, path.join(dlDir, "minitool.zip"));
-
-// 4. Issue 5 Pro lifetime licenses into PRIVATE_LICENSE_STOCK_DO_NOT_COMMIT.md (chmod 600)
-const stockPath = path.join(ROOT, "PRIVATE_LICENSE_STOCK_DO_NOT_COMMIT.md");
-const tokens = [];
-for (let i = 1; i <= 5; i += 1) {
-  const issued = issueLicense({
-    product: "call-guard",
-    email: `vip-buyer-${i}@call-guard.local`,
-    plan: "pro",
-    days: 0,
-    note: `batch1-${i}`,
-  });
-  tokens.push({ idx: i, token: issued.token });
+// 3. Remove any legacy plaintext call-guard-kit.zip in dist/ or docs/downloads/
+for (const legacyZip of [
+  path.join(distDir, "call-guard-kit.zip"),
+  path.join(dlDir, "call-guard-kit.zip"),
+]) {
+  if (fs.existsSync(legacyZip)) {
+    fs.unlinkSync(legacyZip);
+  }
 }
 
-const stockMd = `# 免手接 CallGuard (call-guard) Pro 终身买断激活码现成库存 (chmod 600)
+// 4. Build temporary zip in isolated temp folder, encrypt with AES-256-GCM into call-guard-kit.enc, and clean up temp zip
+const tmpWorkDir = fs.mkdtempSync(path.join(os.tmpdir(), "callguard-build-"));
+const tmpKitZip = path.join(tmpWorkDir, "call-guard-kit.zip");
+let encryptedKitBytes;
+try {
+  execSync(`cd "${kitDir}" && zip -rq "${tmpKitZip}" .`);
+  const plainZipBytes = fs.readFileSync(tmpKitZip);
+  encryptedKitBytes = await encryptKitArchive(plainZipBytes);
+} finally {
+  fs.rmSync(tmpWorkDir, { recursive: true, force: true });
+}
+
+const kitEncDist = path.join(distDir, "call-guard-kit.enc");
+const kitEncDocs = path.join(dlDir, "call-guard-kit.enc");
+fs.writeFileSync(kitEncDist, encryptedKitBytes);
+fs.writeFileSync(kitEncDocs, encryptedKitBytes);
+
+// Free 6-brand lookup minitool package
+const miniZip = path.join(distDir, "minitool.zip");
+if (fs.existsSync(miniZip)) fs.unlinkSync(miniZip);
+execSync(`cd "${path.join(ROOT, "minitool")}" && zip -rq "${miniZip}" .`);
+fs.copyFileSync(miniZip, path.join(dlDir, "minitool.zip"));
+
+// 5. Preserve or initialize local-only PRIVATE_LICENSE_STOCK_DO_NOT_COMMIT.md (chmod 600, gitignored)
+const stockPath = path.join(ROOT, "PRIVATE_LICENSE_STOCK_DO_NOT_COMMIT.md");
+if (!fs.existsSync(stockPath)) {
+  const tokens = [];
+  for (let i = 1; i <= 5; i += 1) {
+    const issued = issueLicense({
+      product: "call-guard",
+      email: `vip-buyer-${i}@call-guard.local`,
+      plan: "pro",
+      days: 0,
+      note: `batch1-${i}`,
+    });
+    tokens.push({ idx: i, token: issued.token });
+  }
+
+  const stockMd = `# 免手接 CallGuard (call-guard) Pro 终身买断激活码现成库存 (chmod 600)
 
 > 所属平台/产品：CallGuard 免手接（\`https://a3152557994-ship-it.github.io/call-guard/\`）
 > 绑定公钥：OPC-Matrix 统一 Ed25519 离线公钥 (\`MCowBQYDK2VwAyEAP5NCVP7CT0tgaGLSGMe4r87SjYRWTM6gN6igBZYSXys=\`)
-> 生成时间：2026-11-18 | 过期时间：永久有效（\`exp: 0\`） | 自动扣费风险：零（纯本地离线验签，无任何第三方云端计费）
-> 售价建议：¥9.9 引流工具包 / ¥15 Pro 终身买断激活码 / ¥39 1对1 远程代配
+> 生成时间：2026-11-26 | 过期时间：永久有效（\`exp: 0\`） | 自动扣费风险：零（纯本地离线验签，无任何第三方云端计费）
+> 售价：¥15 / $4.99 单品终身买断 ｜ ¥39 / $14.99 全站通票 (\`p="*"\`)
 > 随时增发命令：\`node /Users/wang/OPC/projects/ai-20-matrix/bin/issue-license.mjs --product call-guard --email 买家邮箱\`
 
 ## 预生成 5 枚专属现货激活码
@@ -88,15 +110,15 @@ ${tokens
     (t) => `### 库存码 #${t.idx}
 \`\`\`text
 ${t.token}
-\`\`\``
+\`\`\``,
   )
   .join("\n\n")}
 `;
-
-fs.writeFileSync(stockPath, stockMd, { mode: 0o600 });
+  fs.writeFileSync(stockPath, stockMd, { mode: 0o600 });
+}
 fs.chmodSync(stockPath, 0o600);
 
-console.log("✅ Built CallGuard release artifacts:");
-console.log("  -", kitZip);
+console.log("✅ Built CallGuard encrypted release artifacts:");
+console.log("  -", kitEncDist, `(${encryptedKitBytes.length} bytes, AES-256-GCM)`);
+console.log("  -", kitEncDocs);
 console.log("  -", miniZip);
-console.log("  -", stockPath, "(chmod 600)");

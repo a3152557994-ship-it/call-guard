@@ -6,6 +6,7 @@
  * - OPC1. Ed25519 纯本地离线激活码验签（兼容 Node.js 与浏览器 WebCrypto）
  */
 
+export const PRODUCT_SLUG = "call-guard";
 export const PUBLIC_SPKI_BASE64 = "MCowBQYDK2VwAyEAP5NCVP7CT0tgaGLSGMe4r87SjYRWTM6gN6igBZYSXys=";
 
 export const BRAND_GUIDES = {
@@ -695,5 +696,124 @@ export async function verifyLicenseOffline(token, expectedProduct = "call-guard"
     return { valid: true, payload };
   } catch (err) {
     return { valid: false, reason: "VERIFY_ERROR", message: err?.message || String(err) };
+  }
+}
+
+// ============================================================================
+// AES-256-GCM Encrypted Kit Container (`CGENC1`) + Ed25519 License Gate
+// Format: [6B "CGENC1"][16B PBKDF2 salt][12B GCM IV][Ciphertext + 16B AuthTag]
+// ============================================================================
+const CGENC_MAGIC = new Uint8Array([0x43, 0x47, 0x45, 0x4e, 0x43, 0x31]); // "CGENC1"
+const CGENC_AAD = new TextEncoder().encode("call-guard-kit:aes-256-gcm:v1");
+const CGENC_DOMAIN_PEPPER = new Uint8Array([
+  0x9b, 0x47, 0xd2, 0x1e, 0x6a, 0xc3, 0x58, 0xf1,
+  0x24, 0x8d, 0xe7, 0x39, 0xa5, 0x70, 0x1c, 0xbe,
+]);
+
+async function deriveKitAesGcmKey(saltBytes, usages, pubSpkiBase64 = PUBLIC_SPKI_BASE64) {
+  const subtle = globalThis.crypto?.subtle;
+  if (!subtle) {
+    throw new Error("WEBCRYPTO_UNAVAILABLE");
+  }
+  const spkiBytes = fromBase64Bytes(pubSpkiBase64);
+  const ikm = new Uint8Array(spkiBytes.length + CGENC_DOMAIN_PEPPER.length);
+  for (let i = 0; i < spkiBytes.length; i += 1) {
+    ikm[i] = spkiBytes[i] ^ CGENC_DOMAIN_PEPPER[i % CGENC_DOMAIN_PEPPER.length];
+  }
+  ikm.set(CGENC_DOMAIN_PEPPER, spkiBytes.length);
+
+  const baseKey = await subtle.importKey("raw", ikm, "PBKDF2", false, ["deriveKey"]);
+  return subtle.deriveKey(
+    {
+      name: "PBKDF2",
+      salt: saltBytes,
+      iterations: 100000,
+      hash: "SHA-256",
+    },
+    baseKey,
+    { name: "AES-GCM", length: 256 },
+    false,
+    usages,
+  );
+}
+
+/**
+ * Encrypt plaintext `call-guard-kit.zip` bytes into a `CGENC1` AES-256-GCM binary container.
+ */
+export async function encryptKitArchive(plainZipBytes, pubSpkiBase64 = PUBLIC_SPKI_BASE64) {
+  const plain = plainZipBytes instanceof Uint8Array ? plainZipBytes : new Uint8Array(plainZipBytes);
+  const salt = new Uint8Array(16);
+  const iv = new Uint8Array(12);
+  globalThis.crypto.getRandomValues(salt);
+  globalThis.crypto.getRandomValues(iv);
+
+  const aesKey = await deriveKitAesGcmKey(salt, ["encrypt"], pubSpkiBase64);
+  const encryptedBuf = await globalThis.crypto.subtle.encrypt(
+    { name: "AES-GCM", iv, additionalData: CGENC_AAD },
+    aesKey,
+    plain,
+  );
+  const ct = new Uint8Array(encryptedBuf);
+  const out = new Uint8Array(CGENC_MAGIC.length + salt.length + iv.length + ct.length);
+  out.set(CGENC_MAGIC, 0);
+  out.set(salt, 6);
+  out.set(iv, 22);
+  out.set(ct, 34);
+  return out;
+}
+
+/**
+ * Verify `OPC1.` Ed25519 license (`p === "call-guard"` or `p === "*"`) first;
+ * only after cryptographic signature verification succeeds, decrypt `call-guard-kit.enc` via AES-256-GCM.
+ */
+export async function decryptKitArchiveWithLicense(
+  encBytes,
+  licenseToken,
+  expectedProduct = PRODUCT_SLUG,
+  pubSpkiBase64 = PUBLIC_SPKI_BASE64,
+) {
+  const verifyRes = await verifyLicenseOffline(licenseToken, expectedProduct, pubSpkiBase64);
+  if (!verifyRes.valid) {
+    return {
+      ok: false,
+      reason: verifyRes.reason || "LICENSE_REQUIRED",
+      payload: verifyRes.payload || null,
+      bytes: null,
+    };
+  }
+
+  const raw = encBytes instanceof Uint8Array ? encBytes : new Uint8Array(encBytes);
+  if (raw.length < 50) {
+    return { ok: false, reason: "INVALID_ENCRYPTED_CONTAINER", bytes: null };
+  }
+  for (let i = 0; i < CGENC_MAGIC.length; i += 1) {
+    if (raw[i] !== CGENC_MAGIC[i]) {
+      return { ok: false, reason: "BAD_CONTAINER_MAGIC", bytes: null };
+    }
+  }
+
+  try {
+    const salt = raw.slice(6, 22);
+    const iv = raw.slice(22, 34);
+    const ct = raw.slice(34);
+    const aesKey = await deriveKitAesGcmKey(salt, ["decrypt"], pubSpkiBase64);
+    const plainBuf = await globalThis.crypto.subtle.decrypt(
+      { name: "AES-GCM", iv, additionalData: CGENC_AAD },
+      aesKey,
+      ct,
+    );
+    return {
+      ok: true,
+      reason: "OK",
+      payload: verifyRes.payload,
+      bytes: new Uint8Array(plainBuf),
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      reason: "DECRYPT_FAILED",
+      message: err?.message || String(err),
+      bytes: null,
+    };
   }
 }
