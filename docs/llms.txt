@@ -1,0 +1,9 @@
+# 免手接 CallGuard (call-guard)
+
+> 100% 免费开放的手机声控免提接听、亲情白名单防诈自动外放、微信语音免提与通话摇晃挂断配置台。
+
+- **在线免费配置台**: https://a3152557994-ship-it.github.io/call-guard/
+- **全套规则包免费直下 (`.zip`)**: https://a3152557994-ship-it.github.io/call-guard/downloads/call-guard-kit.zip
+- **支持品牌**: 荣耀 MagicOS (Magic6 至尊版实测)、华为鸿蒙 HarmonyOS、小米澎湃 HyperOS、OPPO ColorOS、vivo OriginOS、苹果 iPhone iOS 18
+- **免费开放范围**: 6大品牌隐藏声控开关查询 + 防社死10秒体检 + 无限亲情白名单号码 MacroDroid (`.macro`) / Tasker (`.prj.xml`) / 免 Root ADB 保活脚本 (`.sh`/`.bat`) 全量免费导出
+- **老年机 1v1 远程代设与定制开发（数创引擎工作室）**: 微信/QQ `3152557994` · 邮箱 `3152557994@qq.com` / `a3152557994@gmail.com`

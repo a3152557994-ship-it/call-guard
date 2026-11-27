@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>免手接 CallGuard · 手机声控免提接听 &amp; 亲情白名单防诈自动外放配置台</title>
-  <meta name="description" content="专治做饭满手油、开车、独居老人接不到电话：免费查荣耀Magic6/华为/小米/OPPO/vivo/iPhone隐藏声控接听开关，Pro解锁仅家人白名单3秒自动免提接听、微信语音自动外放与通话摇晃挂断自动化配置包。" />
+  <title>免手接 CallGuard · 手机声控免提接听 &amp; 亲情白名单防诈自动外放配置台（100% 免费全开放）</title>
+  <meta name="description" content="专治做饭满手油、开车、独居老人接不到电话：100% 免费免码直查荣耀Magic6/华为/小米/OPPO/vivo/iPhone隐藏声控接听开关，免费生成并下载仅家人白名单3秒自动免提接听、微信语音自动外放与通话摇晃挂断全套配置包。" />
   <link rel="canonical" href="https://a3152557994-ship-it.github.io/call-guard/" />
   <style>
     :root {
@@ -21,6 +21,7 @@
       --blue: #3b82f6;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
       background: radial-gradient(circle at top right, #1e293b 0%, #0b1120 55%);
@@ -30,275 +31,80 @@
     }
     .container { max-width: 1060px; margin: 0 auto; }
     .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
     }
-    .brand-logo {
-      font-size: 18px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .brand-logo { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
     .hero {
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.08));
       border: 1px solid rgba(16, 185, 129, 0.35);
-      border-radius: 18px;
-      padding: 26px 24px;
-      margin-bottom: 22px;
+      border-radius: 18px; padding: 26px 24px; margin-bottom: 22px;
     }
     .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.18);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35);
     }
-    .badge.amber {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fcd34d;
-      border-color: rgba(245, 158, 11, 0.35);
-    }
+    .badge.amber { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
     h1 { font-size: clamp(22px, 3.4vw, 32px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
     .subtitle { color: var(--muted); font-size: 15px; max-width: 840px; }
     .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; margin-bottom: 20px; }
     @media (max-width: 840px) { .grid-2 { grid-template-columns: 1fr; } }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 20px;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 20px; }
     .card h2 {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      font-size: 18px; font-weight: 700; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
-    .brand-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .brand-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .brand-tab {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
-    .brand-tab.active {
-      background: var(--emerald);
-      color: #052e16;
-      border-color: var(--emerald);
-      font-weight: 800;
-    }
-    .step-box {
-      background: rgba(15, 23, 42, 0.85);
-      border-left: 4px solid var(--emerald);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-    }
+    .brand-tab.active { background: var(--emerald); color: #052e16; border-color: var(--emerald); font-weight: 800; }
+    .step-box { background: rgba(15, 23, 42, 0.85); border-left: 4px solid var(--emerald); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
     .step-box.warn { border-left-color: var(--amber); }
-    .step-box.danger { border-left-color: var(--rose); }
     .step-label { font-size: 12px; font-weight: 700; color: var(--emerald); text-transform: uppercase; margin-bottom: 4px; }
     .step-box.warn .step-label { color: var(--amber); }
-    .step-box.danger .step-label { color: var(--rose); }
     .path-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      background: rgba(56, 189, 248, 0.12);
-      color: #7dd3fc;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 13.5px;
-      display: block;
-      margin-top: 6px;
-      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc; padding: 6px 10px; border-radius: 8px; font-size: 13.5px; display: block; margin-top: 6px; white-space: pre-wrap;
     }
     .score-banner {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      padding: 16px;
-      border-radius: 14px;
-      margin-bottom: 14px;
+      display: flex; align-items: center; gap: 16px; background: var(--card-2);
+      border: 1px solid var(--border); padding: 16px; border-radius: 14px; margin-bottom: 14px;
     }
     .score-circle {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 24px;
-      background: rgba(244, 63, 94, 0.18);
-      color: #fda4af;
-      border: 2px solid var(--rose);
-      flex-shrink: 0;
+      width: 68px; height: 68px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 24px; background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 2px solid var(--rose); flex-shrink: 0;
     }
-    .score-circle.safe {
-      background: rgba(16, 185, 129, 0.18);
-      color: #6ee7b7;
-      border-color: var(--emerald);
-    }
+    .score-circle.safe { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border-color: var(--emerald); }
     .check-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
-    .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      background: rgba(30, 41, 59, 0.65);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      cursor: pointer;
-    }
+    .check-item { display: flex; align-items: flex-start; gap: 10px; background: rgba(30, 41, 59, 0.65); padding: 10px 12px; border-radius: 10px; font-size: 13.5px; cursor: pointer; }
     .check-item input { margin-top: 4px; accent-color: var(--emerald); transform: scale(1.15); }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 16px; }
     .field label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      background: #0f172a;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 14px;
+    .field input, .field select {
+      width: 100%; background: #0f172a; border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 10px; font-size: 14px;
     }
     .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 700;
-      border: 1px solid transparent;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.15s ease;
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px;
+      font-size: 13.5px; font-weight: 700; border: 1px solid transparent; cursor: pointer; text-decoration: none; transition: all 0.15s ease;
     }
     .btn-primary { background: var(--emerald); color: #052e16; }
-    .btn-primary:hover { filter: brightness(1.08); }
     .btn-amber { background: var(--amber); color: #451a03; }
-    .btn-amber:hover { filter: brightness(1.08); }
-    .btn-blue { background: var(--blue); color: #fff; }
-    .btn-blue:hover { filter: brightness(1.08); }
     .btn-outline { background: var(--card-2); color: var(--text); border-color: var(--border); }
     .code-preview {
-      background: #090d16;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12.5px;
-      color: #a7f3d0;
-      max-height: 290px;
-      overflow: auto;
-      white-space: pre-wrap;
-      margin-top: 12px;
+      background: #090d16; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; color: #a7f3d0;
+      max-height: 290px; overflow: auto; white-space: pre-wrap; margin-top: 12px;
     }
-    .pro-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      padding: 14px 16px;
-      border-radius: 12px;
-      margin-top: 14px;
-    }
-    .pro-bar input, .modal-input {
-      flex: 1;
-      min-width: 220px;
-      background: #090d16;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-family: ui-monospace, monospace;
-      font-size: 13px;
-    }
-    .finding-item {
-      background: rgba(244, 63, 94, 0.1);
-      border: 1px solid rgba(244, 63, 94, 0.3);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      font-size: 13px;
-    }
+    .finding-item { background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.3); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; font-size: 13px; }
     .finding-item strong { color: #fda4af; display: block; margin-bottom: 2px; }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.82);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 200;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      max-width: 560px;
-      width: 100%;
-      padding: 22px;
-      max-height: 92vh;
-      overflow-y: auto;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
-    }
-    .plan-option {
-      display: block;
-      background: #0f172a;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      cursor: pointer;
-    }
-    .plan-option.recommended {
-      border-color: var(--blue);
-      background: rgba(59, 130, 246, 0.14);
-    }
-    .footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 28px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-    }
+    .backend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 14px; }
+    .backend-box { background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); }
     .footer a { color: #6ee7b7; text-decoration: none; }
   </style>
 </head>
@@ -307,35 +113,35 @@
     <nav class="topbar">
       <div class="brand-logo">
         <span>📱 免手接 CallGuard</span>
-        <span class="badge" id="navTierBadge">免费版：6大品牌声控寻路</span>
+        <span class="badge">100% 免费全解锁 · 免注册免激活码</span>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn btn-amber" id="topBuyBtn" type="button">🛒 购买激活码 (¥15 单品 / ¥39 全站通票)</button>
-        <button class="btn btn-outline" id="topUnlockBtn" type="button">🔑 输入 OPC1. 激活码解锁</button>
+        <a class="btn btn-primary" href="./downloads/call-guard-kit.zip" download>⬇️ 免费下载全套懒人导入包 (.zip)</a>
+        <a class="btn btn-outline" href="#backend-hub">🛠️ 预约老年机远程代设 / 定制</a>
       </div>
     </nav>
 
     <header class="hero">
       <div class="badge-row">
         <span class="badge">荣耀 Magic6 至尊版实测适配</span>
-        <span class="badge">华为 / 小米 / OV / iPhone 全覆盖 (免费直查)</span>
-        <span class="badge amber">Pro 亲情白名单 3秒自动免提 &amp; 微信外放规则包</span>
+        <span class="badge">华为 / 小米 / OV / iPhone 全覆盖</span>
+        <span class="badge amber">✓ 亲情白名单自动免提 &amp; 微信外放规则包 100% 免费开放</span>
       </div>
       <h1>免手接 CallGuard · 手机声控免提 &amp; 亲情白名单自动接听配置台</h1>
       <p class="subtitle">
-        为什么对着手机喊“接听电话 / 挂断电话”没反应？因为 ① 系统隐藏开关默认关闭；② 通话一旦接通麦克风被独占，语音助手强制闭麦无法语音挂断；③ 系统自带「自动接听」不分人，外卖和诈骗电话也会 3 秒自动外放！本工具一站式解决这 3 个死穴。
+        为什么对着手机喊“接听电话 / 挂断电话”没反应？因为 ① 系统隐藏开关默认关闭；② 通话一旦接通麦克风被独占，语音助手强制闭麦无法语音挂断；③ 系统自带「自动接听」不分人，外卖和诈骗电话也会 3 秒自动外放！本工具全套规则生成与打包下载已 100% 免费开放。
       </p>
       <div class="btn-row" style="margin-top:16px;">
-        <button class="btn btn-amber" id="heroBuyBtn" type="button">⚡ 购买 Pro 解锁亲情白名单自动化规则包 (¥15 单品 / ¥39 全站通票)</button>
-        <button class="btn btn-primary" id="heroDownloadKitBtn" type="button">🔐 验签解密下载全套懒人包 (call-guard-kit.zip)</button>
+        <a class="btn btn-primary" href="./downloads/call-guard-kit.zip" download>⬇️ 免费直下全套懒人规则包 (call-guard-kit.zip)</a>
+        <a class="btn btn-amber" href="#proGeneratorSection">⚙️ 在线自定义家人手机号生成规则 →</a>
+        <a class="btn btn-outline" href="#backend-hub">👵 嫌动手麻烦？预约 1v1 老年机远程代设</a>
       </div>
     </header>
 
     <div class="grid-2">
-      <!-- 左侧：6 大品牌隐藏声控开关直查 (永久免费) -->
       <section class="card" style="margin-bottom:0;">
         <h2>
-          <span>1️⃣ 手机自带隐藏「动嘴接电话 + 自动免提」寻路卡（免费）</span>
+          <span>1️⃣ 手机自带隐藏「动嘴接电话 + 自动免提」寻路卡</span>
           <span class="badge" id="brandBadge">荣耀机主专配</span>
         </h2>
         <div class="brand-tabs" id="brandTabs">
@@ -365,11 +171,8 @@
         </div>
       </section>
 
-      <!-- 右侧：10 秒防社死与漏接风险体检 -->
       <section class="card" style="margin-bottom:0;">
-        <h2>
-          <span>2️⃣ 自动接听「防社死 / 防诈骗外放」10秒体检</span>
-        </h2>
+        <h2><span>2️⃣ 自动接听「防社死 / 防诈骗外放」10秒体检</span></h2>
         <div class="score-banner">
           <div class="score-circle" id="scoreCircle">20</div>
           <div>
@@ -405,11 +208,10 @@
       </section>
     </div>
 
-    <!-- 第三步：Pro 亲情白名单自动免提 & 微信语音配置生成器 (OPC1. Ed25519 + AES-256-GCM 门控) -->
     <section class="card" id="proGeneratorSection">
       <h2>
-        <span>3️⃣ Pro 亲情白名单 3秒自动免提 + 微信语音免提 + 摇晃挂断 配置包</span>
-        <span class="badge amber" id="tierBadge">🔒 待解锁 Pro（¥15 单品买断 / ¥39 全站通票）</span>
+        <span>3️⃣ 亲情白名单 3秒自动免提 + 微信语音免提 + 摇晃挂断 配置生成器</span>
+        <span class="badge">✓ 100% 免费免码全解锁</span>
       </h2>
 
       <div class="form-grid">
@@ -421,7 +223,7 @@
           </select>
         </div>
         <div class="field">
-          <label>亲情白名单手机号（多个用逗号分隔，仅这些号自动免提）</label>
+          <label>亲情白名单手机号（无限个数，用逗号分隔，仅这些号自动免提）</label>
           <input type="text" id="inpNumbers" value="13800138000, 13900139000" placeholder="如 138xxxx, 139xxxx" />
         </div>
         <div class="field">
@@ -464,86 +266,65 @@
 
       <div class="btn-row">
         <button class="btn btn-primary" id="btnPreviewChecklist" type="button">📋 预览本机声控与防护清单</button>
-        <button class="btn btn-outline" id="btnPreviewMacro" type="button">🔒 预览 MacroDroid 自动免提宏 (.macro)</button>
-        <button class="btn btn-outline" id="btnPreviewTasker" type="button">🔒 预览 Tasker 自动化工程 (.prj.xml)</button>
-        <button class="btn btn-outline" id="btnPreviewAdb" type="button">🔒 预览 ADB 免杀后台保活脚本 (.sh/.bat)</button>
+        <button class="btn btn-outline" id="btnPreviewMacro" type="button">⚙️ 预览 MacroDroid 自动免提宏 (.macro)</button>
+        <button class="btn btn-outline" id="btnPreviewTasker" type="button">🧩 预览 Tasker 自动化工程 (.prj.xml)</button>
+        <button class="btn btn-outline" id="btnPreviewAdb" type="button">💻 预览 ADB 免杀后台保活脚本 (.sh/.bat)</button>
       </div>
 
       <pre class="code-preview" id="codePreview"></pre>
 
       <div class="btn-row" style="margin-top:14px;">
-        <button class="btn btn-amber" id="btnDownloadEncryptedKit" type="button">🔐 验签解密下载全套懒人规则包 (call-guard-kit.zip)</button>
-        <button class="btn btn-primary" id="btnDownloadMacro" type="button">⬇️ 导出定制 MacroDroid 规则 (.macro)</button>
-        <button class="btn btn-outline" id="btnDownloadTasker" type="button">⬇️ 导出定制 Tasker 工程 (.prj.xml)</button>
-        <button class="btn btn-outline" id="btnDownloadAdb" type="button">⬇️ 导出 ADB 保活脚本 (.sh)</button>
-        <button class="btn btn-blue" id="sectionBuyBtn" type="button">🛒 购买激活码 (¥15 / ¥39 通票)</button>
+        <a class="btn btn-amber" href="./downloads/call-guard-kit.zip" download>⬇️ 免费直下全套懒人规则包 (call-guard-kit.zip)</a>
+        <button class="btn btn-primary" id="btnDownloadMacro" type="button">⬇️ 免费导出定制 MacroDroid (.macro)</button>
+        <button class="btn btn-outline" id="btnDownloadTasker" type="button">⬇️ 免费导出定制 Tasker (.prj.xml)</button>
+        <button class="btn btn-outline" id="btnDownloadAdb" type="button">⬇️ 免费导出 ADB 保活脚本 (.sh)</button>
       </div>
-      <div id="kitDownloadStatus" style="margin-top:8px;font-size:13px;font-weight:700;color:#6ee7b7;"></div>
+    </section>
 
-      <div class="pro-bar">
-        <span style="font-size:13.5px; font-weight:700; color:#fcd34d;">🔑 输入正版 <code>OPC1.</code> 激活码（WebCrypto Ed25519 本地验签 + AES-256-GCM 解密导出）：</span>
-        <input type="text" id="inpLicense" placeholder="粘贴 OPC1.<base64url_payload>.<base64url_sig> 激活码..." />
-        <button class="btn btn-amber" id="btnVerifyLicense" type="button">立即验签解锁</button>
-        <button class="btn btn-blue" id="barBuyBtn" type="button">获取激活码</button>
-        <span id="licenseMsg" style="font-size:12.5px; color:var(--muted); width:100%;">6 大品牌隐藏声控开关查询永久免费；导入亲情白名单 3 秒免提、微信语音免提与摇晃挂断全套自动化包需验证 OPC1. 授权码。</span>
+    <!-- 三路后端增值入口 -->
+    <section class="card" id="backend-hub" style="border-color:rgba(16,185,129,0.4);">
+      <h2>
+        <span>🎉 全站 18 款效率与防封微工具 100% 免费开放（免注册·免激活码·纯本地隐私）</span>
+      </h2>
+      <p style="font-size:13.5px;color:var(--muted);">
+        软件与自动化规则包全部免费免码直下。如果你希望一键转存全套图文视频教程包，或需要专人远程帮父母把老年机调通保活，欢迎通过下方通道联系：
+      </p>
+      <div class="backend-grid">
+        <div class="backend-box">
+          <div>
+            <strong style="font-size:15px;color:#6ee7b7;">📥 1. 离线百宝箱一键转存（网盘拉新通道）</strong>
+            <p style="font-size:13px;color:var(--muted);margin-top:6px;">免费转存 6 大手机品牌高清设置长图、MacroDroid/Tasker 离线导入包与全站 18 款免装工具合集。</p>
+          </div>
+          <a class="btn btn-outline" href="https://a3152557994-ship-it.github.io/opc-tools/#vault-pack">前往总站免费领百宝箱 →</a>
+        </div>
+
+        <div class="backend-box">
+          <div>
+            <strong style="font-size:15px;color:#fcd34d;">👵 2. 老年机 1v1 远程代设 &amp; 企业定制（数创引擎工作室）</strong>
+            <p style="font-size:13px;color:var(--muted);margin-top:6px;">向日葵/语音 1v1 远程帮独居长辈配好亲情白名单自动免提与防杀后台保活；另承接小程序/苹果 App/自动化脚本定制。<br/>邮箱：<code>3152557994@qq.com</code> ｜ 微信/QQ：<code>3152557994</code></p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" type="button" id="copyQqBtn">复制微信/QQ 3152557994</button>
+            <a class="btn btn-outline" href="mailto:3152557994@qq.com?cc=a3152557994@gmail.com&subject=%5B%E6%95%B0%E5%88%9B%E5%BC%95%E6%93%8E%5D%20%E8%80%81%E5%B9%B4%E6%9C%BA1v1%E8%BF%9C%E7%A8%8B%E4%BB%A3%E8%AE%BE%2F%E8%BD%AF%E4%BB%B6%E5%AE%9A%E5%88%B6">✉️ 邮件预约</a>
+          </div>
+        </div>
+
+        <div class="backend-box">
+          <div>
+            <strong style="font-size:15px;color:#7dd3fc;">☁️ 3. 严选基础设施推荐 &amp; 开源赞赏</strong>
+            <p style="font-size:13px;color:var(--muted);margin-top:6px;">查看长辈免按键带屏智能音箱白名单通话选购建议、开发者合规云资源指引与 GitHub 开源仓库赞赏。</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-outline" href="https://a3152557994-ship-it.github.io/claude-guard/#guides">☁️ 严选指南 →</a>
+            <a class="btn btn-outline" href="https://github.com/a3152557994-ship-it/call-guard" target="_blank" rel="noopener">⭐ GitHub Star</a>
+          </div>
+        </div>
       </div>
     </section>
 
     <footer class="footer">
-      免手接 CallGuard (<code>call-guard</code>) · 100% 本地 WebCrypto 验签与解密 · 客服 QQ: <code>3152557994</code> · 邮箱: <a href="mailto:3152557994@qq.com">3152557994@qq.com</a> / <a href="mailto:a3152557994@gmail.com">a3152557994@gmail.com</a> · <a href="https://a3152557994-ship-it.github.io/opc-tools/">OPC 全站微工具矩阵</a>
+      免手接 CallGuard (<code>call-guard</code>) · 100% 免费本地运行 · 数创引擎工作室 · 微信/QQ: <code>3152557994</code> · 邮箱: <a href="mailto:3152557994@qq.com">3152557994@qq.com</a> / <a href="mailto:a3152557994@gmail.com">a3152557994@gmail.com</a> · <a href="https://a3152557994-ship-it.github.io/opc-tools/">OPC 全站 18 款免费微工具</a>
     </footer>
-  </div>
-
-  <!-- 统一收银与 OPC1. 当场验签秒解锁弹窗 -->
-  <div class="modal-backdrop" id="buyModal">
-    <div class="modal-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <strong style="font-size:17px;">⚡ 解锁 CallGuard 全套自动化配置包 · 统一收银台</strong>
-        <button class="btn btn-outline" id="closeModalBtn" type="button" style="padding:5px 11px;font-size:12px;">✕ 关闭</button>
-      </div>
-
-      <div id="modalGateNotice" style="display:none;background:rgba(244,63,94,0.14);border:1px solid rgba(244,63,94,0.4);color:#fecdd3;padding:9px 12px;border-radius:10px;font-size:13px;margin-bottom:12px;"></div>
-
-      <div>
-        <label class="plan-option" id="planSingleCard">
-          <input type="radio" name="cgPlan" value="single" />
-          <strong>¥15 / $4.99 单品终身买断</strong>（<code>p="call-guard"</code>）
-          <div style="font-size:12.5px;color:var(--muted);margin-top:3px;">永久解锁 <code>call-guard-kit.zip</code> 全套解密下载 + 无限亲情白名单号码 + 微信语音自动免提 + 摇晃/翻转挂断宏导出。</div>
-        </label>
-        <label class="plan-option recommended" id="planBundleCard">
-          <input type="radio" name="cgPlan" value="bundle" checked />
-          <strong>🎁 ¥39 / $14.99 全站通票买断（最划算推荐）</strong>（<code>p="*"</code>）
-          <div style="font-size:12.5px;color:#93c5fd;margin-top:3px;">一枚 <code>OPC1.</code> 通票主密钥永久解锁本工具 + OPC 全站所有微工具 Pro 能力，一次买断无任何订阅续费！</div>
-        </label>
-      </div>
-
-      <div style="background:#090d16;border:1px solid var(--border);border-radius:10px;padding:12px;font-size:13px;margin:10px 0;">
-        <div style="font-weight:700;color:#fcd34d;margin-bottom:4px;">📮 人工极速发码通道（支持微信 / 支付宝 / PayPal）：</div>
-        <div>客服 QQ：<code>3152557994</code> ｜ 国内邮箱：<a href="mailto:3152557994@qq.com" style="color:#6ee7b7;">3152557994@qq.com</a> ｜ 海外邮箱：<a href="mailto:a3152557994@gmail.com" style="color:#7dd3fc;">a3152557994@gmail.com</a></div>
-        <div id="orderCmdPreview" style="margin-top:8px;padding:7px 10px;background:#111827;border:1px dashed #475569;border-radius:8px;font-family:ui-monospace,monospace;font-size:12px;color:#a7f3d0;"></div>
-      </div>
-
-      <input type="text" id="buyerContactInput" class="modal-input" placeholder="填写接收激活码的邮箱或微信/QQ备注（选填）" style="width:100%;margin-bottom:10px;" />
-
-      <div class="btn-row" style="margin-top:0;">
-        <button class="btn btn-amber" id="copyOrderCmdBtn" type="button">📋 一键复制订单口令</button>
-        <button class="btn btn-primary" id="copyQqBtn" type="button">💬 一键复制客服 QQ (3152557994)</button>
-        <button class="btn btn-outline" id="mailQqBtn" type="button">📮 发信至 3152557994@qq.com</button>
-        <button class="btn btn-outline" id="mailGmailBtn" type="button">📧 Overseas Gmail</button>
-      </div>
-      <div id="modalCopyMsg" style="font-size:12.5px;color:#6ee7b7;margin-top:8px;"></div>
-
-      <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;" />
-
-      <div>
-        <div style="font-weight:700;font-size:13.5px;margin-bottom:8px;color:#f8fafc;">🔑 已购 <code>OPC1.</code> 激活码？当场 WebCrypto Ed25519 验签秒解锁下载：</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input type="text" id="modalLicenseInput" class="modal-input" placeholder="粘贴 OPC1.<payload>.<sig> 当场验签..." />
-          <button class="btn btn-blue" id="modalVerifyBtn" type="button">⚡ 秒验签并解密下载</button>
-        </div>
-        <div id="modalLicenseStatus" style="font-size:12.5px;margin-top:8px;font-weight:700;"></div>
-      </div>
-    </div>
   </div>
 
   <script type="module">
@@ -551,14 +332,11 @@
       BRAND_GUIDES,
       auditPhoneSetup,
       generateCallGuardBundle,
-      verifyLicenseOffline,
-      decryptKitArchiveWithLicense,
     } from "./callguard-core.js";
 
     let currentBrand = "honor";
     let currentPreviewTab = "checklist";
-    let isProUnlocked = false;
-    let verifiedToken = "";
+    let isProUnlocked = true;
 
     const brandBadge = document.getElementById("brandBadge");
     const guidePath = document.getElementById("guidePath");
@@ -566,43 +344,6 @@
     const guideCmdReject = document.getElementById("guideCmdReject");
     const guideHangupLimit = document.getElementById("guideHangupLimit");
     const guideHangupSolutions = document.getElementById("guideHangupSolutions");
-    const buyModal = document.getElementById("buyModal");
-    const modalGateNotice = document.getElementById("modalGateNotice");
-
-    const PLAN_META = {
-      single: {
-        subject: "[购买激活码] 免手接 CallGuard 单品终身买断 (¥15 / $4.99)",
-        cmd: "下单口令：CallGuard 免手接单品终身码 (¥15 / $4.99) ｜ 客服QQ: 3152557994 ｜ 邮箱: 3152557994@qq.com",
-      },
-      bundle: {
-        subject: "[购买全站通票] OPC 全站通票 p=* 终身买断 (¥39 / $14.99)",
-        cmd: "下单口令：OPC 全站通票主密钥 p=* (¥39 / $14.99) ｜ 客服QQ: 3152557994 ｜ 邮箱: 3152557994@qq.com",
-      },
-    };
-
-    function getSelectedPlan() {
-      const checked = document.querySelector('input[name="cgPlan"]:checked');
-      return checked ? checked.value : "bundle";
-    }
-
-    function refreshOrderSnippet() {
-      const p = getSelectedPlan();
-      document.getElementById("orderCmdPreview").textContent = PLAN_META[p].cmd;
-      document.getElementById("modalCopyMsg").textContent = "";
-    }
-
-    function openCheckoutModal(planKey = "bundle", gateMsg = "") {
-      const radio = document.querySelector(`input[name="cgPlan"][value="${planKey}"]`);
-      if (radio) radio.checked = true;
-      if (gateMsg) {
-        modalGateNotice.style.display = "block";
-        modalGateNotice.textContent = gateMsg;
-      } else {
-        modalGateNotice.style.display = "none";
-      }
-      refreshOrderSnippet();
-      buyModal.classList.add("open");
-    }
 
     function renderBrandGuide() {
       const g = BRAND_GUIDES[currentBrand] || BRAND_GUIDES.honor;
@@ -667,10 +408,6 @@
     function renderPreview() {
       const b = getCurrentBundle();
       const pre = document.getElementById("codePreview");
-      if (!isProUnlocked && currentPreviewTab !== "checklist") {
-        pre.textContent = `🔒 [Pro 专属自动化规则已加密保护]\n\n包含：\n1. 亲情白名单 3 秒自动接通并强制切换扬声器免提 (.macro / .prj.xml)\n2. 微信亲情备注语音/视频自动免提联动规则\n3. 通话中摇晃/翻转/距离传感器免触挂断兜底规则\n4. 国产安卓免 Root ADB 一键防杀后台保活脚本 (.sh / .bat)\n\n👉 请点击「购买激活码 (¥15 单品 / ¥39 全站通票)」或输入已购 OPC1. 激活码秒级解锁预览与下载！`;
-        return;
-      }
       if (currentPreviewTab === "macro") {
         pre.textContent = b.macrodroidJson;
       } else if (currentPreviewTab === "tasker") {
@@ -679,23 +416,6 @@
         pre.textContent = b.adbKeepaliveSh;
       } else {
         pre.textContent = b.checklistMarkdown;
-      }
-    }
-
-    function updateProUI(payload = null) {
-      const badge = document.getElementById("tierBadge");
-      const navBadge = document.getElementById("navTierBadge");
-      const msg = document.getElementById("licenseMsg");
-      if (isProUnlocked) {
-        const label = payload?.p === "*" ? "✅ 全站通票已激活 (p=*)" : "✅ Pro 终身版已激活";
-        badge.textContent = `${label} · 已解锁全套规则包解密下载`;
-        badge.className = "badge";
-        navBadge.textContent = label;
-        msg.textContent = `✅ WebCrypto Ed25519 验签通过！现在可直接点击上方按钮解密下载 call-guard-kit.zip 与定制规则。`;
-        msg.style.color = "#6ee7b7";
-        document.getElementById("btnPreviewMacro").textContent = "⚙️ 预览 MacroDroid 自动免提宏 (.macro)";
-        document.getElementById("btnPreviewTasker").textContent = "🧩 预览 Tasker 自动化工程 (.prj.xml)";
-        document.getElementById("btnPreviewAdb").textContent = "💻 预览 ADB 免杀后台保活脚本 (.sh/.bat)";
       }
     }
 
@@ -709,71 +429,6 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1500);
-    }
-
-    async function decryptAndDownloadFullKit() {
-      const statusEl = document.getElementById("kitDownloadStatus");
-      if (!isProUnlocked || !verifiedToken) {
-        openCheckoutModal(
-          "bundle",
-          "🔒 核心自动化配置包 (call-guard-kit.zip) 采用 AES-256-GCM 加密保护，需验证正版 OPC1. 激活码后方可解密下载！",
-        );
-        return;
-      }
-      try {
-        statusEl.style.color = "#38bdf8";
-        statusEl.textContent = "⏳ 正在拉取加密包并通过 WebCrypto Ed25519 + AES-256-GCM 本地解密...";
-        const resp = await fetch("./downloads/call-guard-kit.enc");
-        if (!resp.ok) {
-          throw new Error(`HTTP ${resp.status}`);
-        }
-        const encBuf = new Uint8Array(await resp.arrayBuffer());
-        const decRes = await decryptKitArchiveWithLicense(encBuf, verifiedToken, "call-guard");
-        if (!decRes.ok || !decRes.bytes) {
-          throw new Error(decRes.reason || "DECRYPT_FAILED");
-        }
-        downloadBytesOrText("call-guard-kit.zip", decRes.bytes, "application/zip");
-        statusEl.style.color = "#6ee7b7";
-        statusEl.textContent = "🎉 本地 AES-256-GCM 解密成功！已导出完整 call-guard-kit.zip 自动化规则包。";
-      } catch (err) {
-        statusEl.style.color = "#fda4af";
-        statusEl.textContent = `❌ 解密下载失败：${err?.message || err}`;
-      }
-    }
-
-    async function activateWithToken(rawToken, autoDownloadKit = false, silent = false) {
-      const token = String(rawToken || "").trim();
-      const res = await verifyLicenseOffline(token, "call-guard");
-      const msg = document.getElementById("licenseMsg");
-      const modalStatus = document.getElementById("modalLicenseStatus");
-
-      if (res.valid) {
-        isProUnlocked = true;
-        verifiedToken = token;
-        localStorage.setItem("callguard_opc1_token", token);
-        localStorage.removeItem("callguard_pro_unlocked");
-        document.getElementById("inpLicense").value = token;
-        document.getElementById("modalLicenseInput").value = token;
-        updateProUI(res.payload);
-        renderPreview();
-        modalGateNotice.style.display = "none";
-        modalStatus.style.color = "#6ee7b7";
-        modalStatus.textContent = `✅ Ed25519 验签成功 (${res.payload.p})！已解锁全套自动化规则包。`;
-        if (autoDownloadKit) {
-          buyModal.classList.remove("open");
-          await decryptAndDownloadFullKit();
-        }
-        return true;
-      }
-
-      if (!silent) {
-        const errText = `❌ 激活码无效 (${res.reason})，请核对是否完整复制了 OPC1. 开头的正版激活码。`;
-        msg.textContent = errText;
-        msg.style.color = "#fda4af";
-        modalStatus.style.color = "#fda4af";
-        modalStatus.textContent = errText;
-      }
-      return false;
     }
 
     document.getElementById("brandTabs").addEventListener("click", (e) => {
@@ -802,116 +457,40 @@
       currentPreviewTab = "checklist";
       renderPreview();
     });
-
-    function requireProForTab(tabName) {
-      if (!isProUnlocked) {
-        currentPreviewTab = tabName;
-        renderPreview();
-        openCheckoutModal("bundle", "🔒 自动化宏与保活脚本源码预览/导出需输入 OPC1. 激活码解锁（¥15 单品 / ¥39 全站通票）。");
-        return;
-      }
-      currentPreviewTab = tabName;
+    document.getElementById("btnPreviewMacro").addEventListener("click", () => {
+      currentPreviewTab = "macro";
       renderPreview();
-    }
-
-    document.getElementById("btnPreviewMacro").addEventListener("click", () => requireProForTab("macro"));
-    document.getElementById("btnPreviewTasker").addEventListener("click", () => requireProForTab("tasker"));
-    document.getElementById("btnPreviewAdb").addEventListener("click", () => requireProForTab("adb"));
-
-    document.getElementById("btnDownloadEncryptedKit").addEventListener("click", decryptAndDownloadFullKit);
-    document.getElementById("heroDownloadKitBtn").addEventListener("click", decryptAndDownloadFullKit);
+    });
+    document.getElementById("btnPreviewTasker").addEventListener("click", () => {
+      currentPreviewTab = "tasker";
+      renderPreview();
+    });
+    document.getElementById("btnPreviewAdb").addEventListener("click", () => {
+      currentPreviewTab = "adb";
+      renderPreview();
+    });
 
     document.getElementById("btnDownloadMacro").addEventListener("click", () => {
-      if (!isProUnlocked || !verifiedToken) {
-        openCheckoutModal("bundle", "🔒 导出亲情白名单自动免提与微信语音联动 .macro 规则需先验证 OPC1. 激活码！");
-        return;
-      }
       const b = getCurrentBundle();
       downloadBytesOrText(`CallGuard-${b.brand}-whitelist-speaker.macro`, b.macrodroidJson, "application/json;charset=utf-8");
     });
-
     document.getElementById("btnDownloadTasker").addEventListener("click", () => {
-      if (!isProUnlocked || !verifiedToken) {
-        openCheckoutModal("bundle", "🔒 导出 Tasker 自动化免提与免触挂断工程 .prj.xml 需先验证 OPC1. 激活码！");
-        return;
-      }
       const b = getCurrentBundle();
       downloadBytesOrText(`CallGuard-${b.brand}.prj.xml`, b.taskerXml, "application/xml;charset=utf-8");
     });
-
     document.getElementById("btnDownloadAdb").addEventListener("click", () => {
-      if (!isProUnlocked || !verifiedToken) {
-        openCheckoutModal("bundle", "🔒 导出电脑免 Root ADB 一键授权保活脚本需先验证 OPC1. 激活码！");
-        return;
-      }
       const b = getCurrentBundle();
       downloadBytesOrText(`CallGuard-${b.brand}-keepalive.sh`, b.adbKeepaliveSh);
     });
 
-    document.getElementById("btnVerifyLicense").addEventListener("click", () => {
-      activateWithToken(document.getElementById("inpLicense").value, false, false);
+    document.getElementById("copyQqBtn").addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      const old = btn.textContent;
+      await navigator.clipboard.writeText("3152557994");
+      btn.textContent = "✅ 已复制 3152557994";
+      setTimeout(() => (btn.textContent = old), 1600);
     });
 
-    document.getElementById("modalVerifyBtn").addEventListener("click", () => {
-      activateWithToken(document.getElementById("modalLicenseInput").value, true, false);
-    });
-
-    // Checkout modal triggers & copy actions
-    ["topBuyBtn", "heroBuyBtn", "sectionBuyBtn", "barBuyBtn"].forEach((id) => {
-      document.getElementById(id).addEventListener("click", () => openCheckoutModal("bundle"));
-    });
-    document.getElementById("topUnlockBtn").addEventListener("click", () => {
-      openCheckoutModal("bundle");
-      setTimeout(() => document.getElementById("modalLicenseInput").focus(), 60);
-    });
-    document.getElementById("closeModalBtn").addEventListener("click", () => buyModal.classList.remove("open"));
-    buyModal.addEventListener("click", (e) => { if (e.target === buyModal) buyModal.classList.remove("open"); });
-
-    document.querySelectorAll('input[name="cgPlan"]').forEach((r) => {
-      r.addEventListener("change", refreshOrderSnippet);
-    });
-
-    document.getElementById("copyOrderCmdBtn").addEventListener("click", async () => {
-      const p = getSelectedPlan();
-      const contact = document.getElementById("buyerContactInput").value.trim();
-      const text = contact ? `${PLAN_META[p].cmd} ｜ 接收联系方式: ${contact}` : PLAN_META[p].cmd;
-      const msgEl = document.getElementById("modalCopyMsg");
-      try {
-        await navigator.clipboard.writeText(text);
-        msgEl.textContent = "✅ 已复制订单口令！直接添加客服 QQ 3152557994 或发邮件粘贴即可秒发激活码。";
-      } catch (_e) {
-        msgEl.textContent = "请手动复制客服 QQ：3152557994 或发邮件至 3152557994@qq.com";
-      }
-    });
-
-    document.getElementById("copyQqBtn").addEventListener("click", async () => {
-      const msgEl = document.getElementById("modalCopyMsg");
-      try {
-        await navigator.clipboard.writeText("3152557994");
-        msgEl.textContent = "✅ 已复制客服 QQ：3152557994（邮箱 3152557994@qq.com / a3152557994@gmail.com）";
-      } catch (_e) {
-        msgEl.textContent = "客服 QQ：3152557994";
-      }
-    });
-
-    function sendOrderMail(to) {
-      const p = getSelectedPlan();
-      const contact = document.getElementById("buyerContactInput").value.trim() || "(请填写接收邮箱)";
-      const body = `${PLAN_META[p].cmd}\n接收激活码邮箱: ${contact}\n支付方式偏好 (微信/支付宝/PayPal): `;
-      window.location.href = `mailto:${to}?subject=${encodeURIComponent(PLAN_META[p].subject)}&body=${encodeURIComponent(body)}`;
-    }
-    document.getElementById("mailQqBtn").addEventListener("click", () => sendOrderMail("3152557994@qq.com"));
-    document.getElementById("mailGmailBtn").addEventListener("click", () => sendOrderMail("a3152557994@gmail.com"));
-
-    function checkUrlHash() {
-      const h = (window.location.hash || "").toLowerCase();
-      if (h.includes("checkout-single")) openCheckoutModal("single");
-      else if (h.includes("checkout")) openCheckoutModal("bundle");
-    }
-    window.addEventListener("hashchange", checkUrlHash);
-    setTimeout(checkUrlHash, 100);
-
-    // Generate shareable setup poster PNG (Free viral tool)
     document.getElementById("btnPoster").addEventListener("click", () => {
       const b = getCurrentBundle();
       const canvas = document.createElement("canvas");
@@ -921,13 +500,12 @@
 
       ctx.fillStyle = "#0b1120";
       ctx.fillRect(0, 0, 1080, 1440);
-
       ctx.fillStyle = "#10b981";
       ctx.fillRect(60, 60, 960, 12);
 
       ctx.fillStyle = "#6ee7b7";
       ctx.font = "bold 28px -apple-system, PingFang SC, sans-serif";
-      ctx.fillText("免手接 CallGuard · 手机声控免提与白名单设置卡", 60, 130);
+      ctx.fillText("免手接 CallGuard · 手机声控免提与白名单设置卡（免费版）", 60, 130);
 
       ctx.fillStyle = "#f8fafc";
       ctx.font = "bold 46px -apple-system, PingFang SC, sans-serif";
@@ -942,9 +520,7 @@
       ctx.font = "26px -apple-system, PingFang SC, sans-serif";
       const lines = b.brandGuide.voiceAnswerPath.split("\n");
       lines.forEach((l, i) => ctx.fillText(l.slice(0, 36), 90, 355 + i * 44));
-      if (lines[0] && lines[0].length > 36) {
-        ctx.fillText(lines[0].slice(36), 90, 399);
-      }
+      if (lines[0] && lines[0].length > 36) ctx.fillText(lines[0].slice(36), 90, 399);
       ctx.fillStyle = "#a7f3d0";
       ctx.fillText("来电口令：直接喊“接听电话”自动免提 | 喊“挂断电话”拒接", 90, 470);
 
@@ -975,7 +551,7 @@
 
       ctx.fillStyle = "#94a3b8";
       ctx.font = "24px -apple-system, PingFang SC, sans-serif";
-      ctx.fillText("在线配置与规则包获取：https://a3152557994-ship-it.github.io/call-guard/", 60, 1340);
+      ctx.fillText("免费在线生成与下载：https://a3152557994-ship-it.github.io/call-guard/", 60, 1340);
 
       canvas.toBlob((blob) => {
         const url = URL.createObjectURL(blob);
@@ -987,15 +563,9 @@
       });
     });
 
-    refreshOrderSnippet();
     renderBrandGuide();
     renderAudit();
     renderPreview();
-
-    const savedToken = localStorage.getItem("callguard_opc1_token");
-    if (savedToken) {
-      activateWithToken(savedToken, false, true);
-    }
   </script>
 </body>
 </html>

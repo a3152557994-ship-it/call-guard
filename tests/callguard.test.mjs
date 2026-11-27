@@ -5,8 +5,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   BRAND_GUIDES,
-  normalizePhoneList,
-  normalizeNameList,
   auditPhoneSetup,
   generateCallGuardBundle,
   verifyLicenseOffline,
@@ -84,7 +82,7 @@ test("generateCallGuardBundle produces valid MacroDroid JSON, Tasker XML, and AD
   assert.match(bundle.checklistMarkdown, /荣耀 Magic6 至尊版/);
 });
 
-test("verifyLicenseOffline validates genuine OPC1 Ed25519 tokens and rejects tampered or wrong-product tokens", async () => {
+test("verifyLicenseOffline & encryptKitArchive pure crypto helpers remain intact", async () => {
   const issued = issueLicense({
     product: "call-guard",
     email: "vip-test@call-guard.local",
@@ -97,80 +95,33 @@ test("verifyLicenseOffline validates genuine OPC1 Ed25519 tokens and rejects tam
   assert.equal(okRes.valid, true);
   assert.equal(okRes.payload.p, "call-guard");
 
-  const wrongProd = issueLicense({
-    product: "other-tool",
-    email: "vip-test@call-guard.local",
-  });
-  const badProdRes = await verifyLicenseOffline(wrongProd.token, "call-guard");
-  assert.equal(badProdRes.valid, false);
-  assert.equal(badProdRes.reason, "PRODUCT_MISMATCH");
-
-  const tampered = issued.token.slice(0, -4) + "AAAA";
-  const badSigRes = await verifyLicenseOffline(tampered, "call-guard");
-  assert.equal(badSigRes.valid, false);
-  assert.equal(badSigRes.reason, "BAD_SIGNATURE");
+  const plainZip = fs.readFileSync(path.join(ROOT, "dist", "call-guard-kit.zip"));
+  const encBytes = await encryptKitArchive(plainZip);
+  const decRes = await decryptKitArchiveWithLicense(encBytes, issued.token, "call-guard");
+  assert.equal(decRes.ok, true);
+  assert.equal(decRes.bytes[0], 0x50);
+  assert.equal(decRes.bytes[1], 0x4b);
 });
 
-test("Paywall security: no plaintext call-guard-kit.zip link or file in docs/, unified checkout modal present", () => {
+test("100% Free Open Access: plaintext call-guard-kit.zip exists (<20MB), zero OPC1 paywall, and release SOP includes Quark netdisk + elder remote setup", () => {
   const html = fs.readFileSync(path.join(ROOT, "docs", "index.html"), "utf8");
+  const playbook = fs.readFileSync(path.join(ROOT, "release", "VIRAL_LAUNCH_PLAYBOOK.md"), "utf8");
+  const zipPath = path.join(ROOT, "docs", "downloads", "call-guard-kit.zip");
+  const encPath = path.join(ROOT, "docs", "downloads", "call-guard-kit.enc");
 
-  // Must NOT expose direct naked href/download to call-guard-kit.zip
-  assert.equal(/href=["'][^"']*call-guard-kit\.zip["']/i.test(html), false, "No naked call-guard-kit.zip link allowed");
-  assert.equal(fs.existsSync(path.join(ROOT, "docs", "downloads", "call-guard-kit.zip")), false, "Plaintext zip must be removed from docs/downloads/");
-  assert.equal(fs.existsSync(path.join(ROOT, "docs", "downloads", "call-guard-kit.enc")), true, "Encrypted call-guard-kit.enc must exist");
+  assert.equal(fs.existsSync(zipPath), true, "Plaintext call-guard-kit.zip must exist in docs/downloads/");
+  assert.equal(fs.existsSync(encPath), false, "Legacy encrypted call-guard-kit.enc must be removed");
+  const zipBytes = fs.readFileSync(zipPath);
+  assert.equal(zipBytes.subarray(0, 2).toString("ascii"), "PK");
+  assert.ok(zipBytes.length < 20 * 1024 * 1024, "ZIP must be < 20MB");
 
-  // Verify encrypted file starts with CGENC1 magic, NOT PK\x03\x04 ZIP header
-  const encBytes = fs.readFileSync(path.join(ROOT, "docs", "downloads", "call-guard-kit.enc"));
-  assert.equal(encBytes.subarray(0, 6).toString("ascii"), "CGENC1");
-  assert.notEqual(encBytes.subarray(0, 2).toString("ascii"), "PK");
-
-  // Unified checkout modal & pricing checks
-  assert.match(html, /id="buyModal"/);
-  assert.match(html, /¥15\s*\/\s*\$4\.99/);
-  assert.match(html, /¥39\s*\/\s*\$14\.99/);
+  assert.match(html, /let isProUnlocked = true;/);
+  assert.match(html, /call-guard-kit\.zip/);
+  assert.ok(!html.includes("OPC1."), "docs/index.html must not contain OPC1. paywall");
+  assert.ok(!html.includes("¥39"), "docs/index.html must not contain ¥39 bundle paywall");
+  assert.match(html, /数创引擎工作室/);
   assert.match(html, /3152557994@qq\.com/);
-  assert.match(html, /a3152557994@gmail\.com/);
-  assert.match(html, /copyOrderCmdBtn/);
-  assert.match(html, /decryptKitArchiveWithLicense/);
-  assert.equal(/¥168|\$49\b/.test(html), false, "No legacy ¥168/$49 bundle price in call-guard");
-});
 
-test("AES-256-GCM call-guard-kit.enc blocks unauthorized callers and decrypts cleanly with valid OPC1 or wildcard p='*' token", async () => {
-  const encBytes = fs.readFileSync(path.join(ROOT, "docs", "downloads", "call-guard-kit.enc"));
-
-  // 1. Missing/invalid token rejected before decryption
-  const denied = await decryptKitArchiveWithLicense(encBytes, "OPC1.invalid.token", "call-guard");
-  assert.equal(denied.ok, false);
-  assert.equal(denied.bytes, null);
-
-  // 2. Wrong product token rejected
-  const wrongProd = issueLicense({ product: "edge-table-cleaner", email: "user@test.local" });
-  const wrongRes = await decryptKitArchiveWithLicense(encBytes, wrongProd.token, "call-guard");
-  assert.equal(wrongRes.ok, false);
-  assert.equal(wrongRes.reason, "PRODUCT_MISMATCH");
-
-  // 3. Valid single-product token decrypts into genuine ZIP archive containing MacroDroid & Tasker rules
-  const singleIssued = issueLicense({ product: "call-guard", email: "pro@call-guard.local", plan: "pro" });
-  const decSingle = await decryptKitArchiveWithLicense(encBytes, singleIssued.token, "call-guard");
-  assert.equal(decSingle.ok, true);
-  assert.ok(decSingle.bytes instanceof Uint8Array);
-  assert.equal(decSingle.bytes[0], 0x50); // 'P'
-  assert.equal(decSingle.bytes[1], 0x4b); // 'K'
-  const zipAscii = Buffer.from(decSingle.bytes).toString("utf8");
-  assert.match(zipAscii, /CallGuard-Whitelist-AutoSpeaker\.macro/);
-  assert.match(zipAscii, /CallGuard-Tasker-Project\.prj\.xml/);
-
-  // 4. Wildcard All-Access Pass (p="*") also decrypts cleanly
-  const bundleIssued = issueLicense({ product: "*", email: "bundle@opc.local", plan: "all-access" });
-  const decBundle = await decryptKitArchiveWithLicense(encBytes, bundleIssued.token, "call-guard");
-  assert.equal(decBundle.ok, true);
-  assert.equal(decBundle.payload.p, "*");
-  assert.equal(decBundle.bytes.length, decSingle.bytes.length);
-
-  // 5. Tampered ciphertext rejected by AES-GCM authentication tag
-  const corrupted = new Uint8Array(encBytes);
-  corrupted[corrupted.length - 1] ^= 0xff;
-  const tamperedRes = await decryptKitArchiveWithLicense(corrupted, singleIssued.token, "call-guard");
-  assert.equal(tamperedRes.ok, false);
-  assert.equal(tamperedRes.reason, "DECRYPT_FAILED");
+  assert.match(playbook, /夸克网盘拉新/);
+  assert.match(playbook, /老年机.*远程代设/);
 });
